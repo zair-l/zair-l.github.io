@@ -37,4 +37,4 @@ El sitio se publica en [GitHub Pages](https://zair-l.github.io/) desde la rama `
 
 - [GitHub](https://github.com/zair-l)
 - [LinkedIn](https://www.linkedin.com/in/zair-trivi%C3%B1os-484023338/)
-- Correo: [trivinoszair@gmail.com](mailto:trivinoszair@gmail.com)
+- Correo: [trivinoszair@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=trivinoszair%40gmail.com)
