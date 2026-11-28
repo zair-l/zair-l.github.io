@@ -8,7 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
   templateUrl: './app.html',
 })
 export class App implements AfterViewInit {
-  protected readonly title = 'Portafolio';
+  protected readonly gmailComposeUrl = 'https://mail.google.com/mail/?view=cm&to=trivinoszair%40gmail.com&su=Contacto%20desde%20tu%20portafolio';
   private reducedMotion = false;
   private pointerFrame = 0;
   private pointerX = 0;
