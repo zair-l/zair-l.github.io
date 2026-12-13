@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" fill="none">
+  <title>React, Node.js y PostgreSQL</title>
+  <style>
+    text {font: bold 17px Arial,sans-serif;fill:#22372c}
+    @media (max-width:460px) {text {font-size:20px}}
+    .flow {stroke-dasharray:3 7;animation:flow 3s linear infinite}
+    .level {animation:lift 6s ease-in-out infinite}
+    .middle {animation-delay:-1s}
+    .base {animation-delay:-2s}
+    @keyframes lift {50% {transform:translateY(-11px)}}
+    @keyframes flow {to {stroke-dashoffset:-60}}
+    @media(prefers-reduced-motion:reduce){.flow,.level{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="lime" x2="0.9" y2="1">
+      <stop stop-color="#f5ffdb"/><stop offset=".54" stop-color="#cbf288"/><stop offset="1" stop-color="#a3d356"/>
+    </linearGradient>
+    <linearGradient id="green" x2="1" y2=".2">
+      <stop stop-color="#416350"/><stop offset=".53" stop-color="#223f32"/><stop offset="1" stop-color="#132920"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".5">
+      <stop stop-color="#fff"/><stop offset=".7" stop-color="#e0ecdb"/><stop offset="1" stop-color="#afc5b2"/>
+    </linearGradient>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="field"><ellipse cx="300" cy="252" rx="300" ry="245" fill="url(#fade)"/></mask>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 0 48 24M48 0 0 24" stroke="#6d8c69" stroke-width=".8"/>
+      <circle cx="24" cy="12" r="1.5" fill="#365c3b"/>
+    </pattern>
+    <filter id="shadow" x="-50%" y="-70%" width="200%" height="260%">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+    <path id="slab" d="M-164 -10 -22 -81 Q0 -92 22 -81 L164 -10 Q184 0 164 10 L22 81 Q0 92 -22 81 L-164 10 Q-184 0 -164 -10Z"/>
+    <path id="side" d="M-174 0V15 Q-174 21 -164 26L-22 97 Q0 108 22 97 L164 26Q174 21 174 15V0L0 80Z"/>
+    <g id="port"><circle r="6" fill="#f8faf1" stroke="#6e8c62"/><circle r="2.5" fill="#5c8636"/></g>
+    <path id="line" d="M0 0 51 25.5H122" stroke="#718865" stroke-width="1.2"/>
+  </defs>
+  <g mask="url(#field)" opacity=".48"><rect width="600" height="500" fill="url(#grid)"/></g>
+  <g transform="translate(300 338)">
+    <use href="#slab" y="36" fill="#213b28" opacity=".26" filter="url(#shadow)"/>
+    <g class="level base">
+      <use href="#side" fill="#10261c"/>
+      <use href="#slab" fill="url(#green)" stroke="#426d51" stroke-width="1.5"/>
+      <use href="#slab" transform="scale(.89)" stroke="#81af7e"/>
+      <path d="M-126 4 -51 41H4L45 20H92L128 2M-62 46 -16 69 73 24" stroke="#9bc580" stroke-width="1.5"/>
+      <path d="M-81 62 -47 79 M-38 83 -32 86" stroke="#bffc6a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38 84 43 81M51 77 56 74M64 71 69 68" stroke="#c5f479" stroke-width="3" stroke-linecap="round"/>
+      <g transform="translate(-144 19)"><path d="M0 0 -49 36H-133" stroke="#718865"/><use href="#port"/><text x="-140" y="27">PostgreSQL</text></g>
+    </g>
+  </g>
+  <path class="flow" d="M199 132V343M400 132V343M300 207V402" stroke="#648746" stroke-width="2"/>
+  <g transform="translate(300 244)">
+    <g class="level middle">
+      <use href="#slab" y="32" fill="#172e22" opacity=".36" filter="url(#shadow)"/>
+      <use href="#side" fill="#99b19b" stroke="#6b876f"/>
+      <use href="#slab" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+      <use href="#slab" transform="scale(.87)" stroke="#8ba185" stroke-dasharray="5 4"/>
+      <path d="m-113 6 75 37M-59 7 38 55 118 15" stroke="#799076"/>
+      <g transform="translate(154 13)"><use href="#line"/><use href="#port"/><text x="52" y="17">Node.js</text></g>
+    </g>
+  </g>
+  <g transform="translate(300 142)">
+    <g class="level">
+      <use href="#slab" y="36" fill="#254123" opacity=".26" filter="url(#shadow)"/>
+      <use href="#side" fill="#87b34c" stroke="#6a913b"/>
+      <use href="#slab" fill="url(#lime)" stroke="#85ac53" stroke-width="1.3"/>
+      <use href="#slab" transform="scale(.93)" stroke="white" stroke-opacity=".9"/>
+      <g transform="matrix(1 .5 -1 .5 0 0)" stroke="#1c3925" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-24 -22 -46 0 -24 22M24 -22 46 0 24 22M10 -34 -10 34"/>
+      </g>
+      <g transform="translate(-145 -5)"><use href="#line" transform="scale(-1 -1)"/><use href="#port"/><text x="-122" y="-34">React</text></g>
+    </g>
+  </g>
+  <g stroke="#849f6f" stroke-width="1.4"><path d="M84 235h14m-7 -7v14M467 82h14m-7 -7v14M472 407h14m-7 -7v14"/></g>
+</svg>

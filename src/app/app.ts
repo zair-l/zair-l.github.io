@@ -1,98 +1,115 @@
-import { AfterViewInit, Component, DestroyRef, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
+import { Component, signal } from '@angular/core';
 
 @Component({
-  imports: [MatButtonModule],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App implements AfterViewInit {
-  protected readonly gmailUrl = 'https://mail.google.com/mail/#inbox?compose=new';
-  private reducedMotion = false;
-  private pointerFrame = 0;
-  private pointerX = 0;
-  private pointerY = 0;
-  private readonly destroyRef = inject(DestroyRef);
-
-  private updateHeroPosition(stage: HTMLElement, x: number, y: number): void {
-    this.pointerX = x;
-    this.pointerY = y;
-    if (this.pointerFrame) return;
-    this.pointerFrame = requestAnimationFrame(() => {
-      stage.style.setProperty('--pointer-x', `${this.pointerX}px`);
-      stage.style.setProperty('--pointer-y', `${this.pointerY}px`);
-      this.pointerFrame = 0;
-    });
-  }
-
-  protected moveHero(event: PointerEvent): void {
-    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const stage = event.currentTarget as HTMLElement;
-    const bounds = stage.getBoundingClientRect();
-    this.updateHeroPosition(stage, ((event.clientX - bounds.left) / bounds.width - 0.5) * 14, ((event.clientY - bounds.top) / bounds.height - 0.5) * 10);
-  }
-
-  protected resetHero(event: PointerEvent): void {
-    const stage = event.currentTarget as HTMLElement;
-    this.updateHeroPosition(stage, 0, 0);
-  }
+export class App {
+  protected readonly email = 'trivinoszair@gmail.com';
+  protected readonly gmailUrl =
+    'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(this.email);
+  protected readonly socials = [
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/zair-trivi%C3%B1o-484023338/' },
+    { name: 'GitHub', url: 'https://github.com/zair-l' },
+  ];
+  protected readonly menuOpen = signal(false);
+  protected readonly copyLabel = signal('Copiar correo');
+  protected readonly projects = [
+    {
+      name: 'AuditLaw',
+      image: 'auditlaw',
+      url: 'https://auditlaw.site/',
+      action: 'Visitar AuditLaw',
+      type: 'Tesis en equipo · IA',
+      intro:
+        '¿Qué conviene revisar antes de firmar un contrato? AuditLaw ayuda a freelancers en Perú a identificar cláusulas que merecen atención.',
+      work: 'Trabajé en el frontend y el backend con un compañero. Combinamos IA y búsqueda por similitud para encontrar referencias legales aunque el contrato use otras palabras.',
+      tags: ['Next.js', 'NestJS', 'PostgreSQL', 'pgvector', 'VPS'],
+    },
+    {
+      name: 'Montcafé',
+      image: 'montcafe',
+      url: 'https://cafe.montcafe.com/',
+      action: 'Visitar tienda',
+      type: 'Tienda de café peruano',
+      intro:
+        'Desarrollé la tienda desde el catálogo hasta el carrito. Conecté las fichas de producto con Shopify y adapté la navegación para comprar desde el celular.',
+      tags: ['React', 'TypeScript', 'Shopify', 'GraphQL'],
+    },
+    {
+      name: 'Dasmitec',
+      image: 'dasmitec',
+      url: null,
+      type: 'Tienda de tecnología',
+      intro:
+        'Organicé el catálogo de equipos y accesorios por categorías. Adapté los menús, los filtros y la cuenta de cliente para celulares y tabletas.',
+      tags: ['React', 'TypeScript', 'Shopify'],
+    },
+  ];
   protected readonly techGroups = [
-    { name: 'Frontend', description: 'Interfaces y experiencias web', items: [{name:'TypeScript',icon:'typescript'}, {name:'HTML',icon:'html5'}, {name:'SCSS',icon:'sass'}, {name:'Angular',icon:'angular'}, {name:'React',icon:'react'}, {name:'Next.js',icon:'nextdotjs'}] },
-    { name: 'Backend', description: 'Aplicaciones y servicios', items: [{name:'Node.js',icon:'nodedotjs'}, {name:'Express',icon:'express'}, {name:'NestJS',icon:'nestjs'}, {name:'Python',icon:'python'}, {name:'Django',icon:'django'}, {name:'Laravel',icon:'laravel'}] },
-    { name: 'Datos', description: 'Bases de datos y plataformas', items: [{name:'SQL',icon:'sql'}, {name:'MySQL',icon:'mysql'}, {name:'PostgreSQL',icon:'postgresql'}, {name:'Supabase',icon:'supabase'}, {name:'MongoDB',icon:'mongodb'}] },
-    { name: 'Herramientas y plataformas', description: 'Desarrollo, comercio y automatización', items: [{name:'Docker',icon:'docker'}, {name:'Git',icon:'git'}, {name:'n8n',icon:'n8n'}, {name:'Shopify',icon:'shopify'}, {name:'Cloudflare',icon:'cloudflare'}, {name:'Hostinger',icon:'hostinger'}] },
+    {
+      name: 'Frontend',
+      items: [
+        ['React', 'react'],
+        ['TypeScript', 'typescript'],
+        ['JavaScript', 'javascript'],
+        ['Angular', 'angular'],
+        ['Next.js', 'nextdotjs'],
+        ['HTML', 'html5'],
+        ['SCSS', 'sass'],
+        ['Tailwind CSS', 'tailwindcss'],
+        ['Vite', 'vite'],
+      ],
+    },
+    {
+      name: 'Backend',
+      items: [
+        ['Node.js', 'nodedotjs'],
+        ['NestJS', 'nestjs'],
+        ['Express', 'express'],
+        ['C#', 'csharp'],
+        ['.NET', 'dotnet'],
+        ['PHP', 'php'],
+        ['Laravel', 'laravel'],
+        ['Python', 'python'],
+        ['Django', 'django'],
+      ],
+    },
+    {
+      name: 'Datos y APIs',
+      items: [
+        ['PostgreSQL', 'postgresql'],
+        ['pgvector', 'sql'],
+        ['MySQL', 'mysql'],
+        ['SQL', 'sql'],
+        ['MongoDB', 'mongodb'],
+        ['Supabase', 'supabase'],
+        ['GraphQL', 'graphql'],
+        ['APIs REST', 'api'],
+      ],
+    },
+    {
+      name: 'Plataformas y herramientas',
+      items: [
+        ['Shopify', 'shopify'],
+        ['Git', 'git'],
+        ['Docker', 'docker'],
+        ['Cloudflare', 'cloudflare'],
+        ['n8n', 'n8n'],
+        ['Hostinger', 'hostinger'],
+        ['Google Analytics', 'googleanalytics'],
+        ['Tag Manager', 'googletagmanager'],
+      ],
+    },
   ];
 
-  constructor() {
-    this.destroyRef.onDestroy(() => cancelAnimationFrame(this.pointerFrame));
-  }
-
-  ngAfterViewInit(): void {
-      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      this.reducedMotion = motion.matches;
-      const onMotionChange = (event: MediaQueryListEvent) => {
-        this.reducedMotion = event.matches;
-      };
-      motion.addEventListener('change', onMotionChange);
-      this.destroyRef.onDestroy(() => motion.removeEventListener('change', onMotionChange));
-      const commerceVideo = document.querySelector<HTMLVideoElement>('.commerce-film video');
-      let commerceVisible = false;
-      const syncCommerce = () => {
-        if (!commerceVideo) return;
-        if (commerceVisible && !this.reducedMotion) {
-          commerceVideo.muted = true;
-          if (!commerceVideo.hasAttribute('src')) commerceVideo.src = commerceVideo.dataset['src'] ?? '';
-          commerceVideo.play().catch(() => { /* The poster remains visible if autoplay is blocked. */ });
-        } else commerceVideo.pause();
-      };
-      motion.addEventListener('change', syncCommerce);
-      this.destroyRef.onDestroy(() => motion.removeEventListener('change', syncCommerce));
-      const commerceSection = document.querySelector<HTMLElement>('.commerce-section');
-      if (commerceSection && 'IntersectionObserver' in window) {
-        const commerceObserver = new IntersectionObserver(([entry]) => {
-          commerceVisible = entry.isIntersecting;
-          syncCommerce();
-        }, { threshold: 0, rootMargin: '160px 0px' });
-        commerceObserver.observe(commerceSection);
-        this.destroyRef.onDestroy(() => commerceObserver.disconnect());
-      } else {
-        commerceVisible = true;
-        syncCommerce();
-      }
-      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const elements = document.querySelectorAll('.reveal, .project-card, .about-copy, .contact-card');
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        }
-      }, { threshold: 0.12 });
-      elements.forEach((element) => {
-        element.classList.add('will-reveal');
-        observer.observe(element);
-      });
+  protected async copyEmail(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.email);
+      this.copyLabel.set('Correo copiado');
+    } catch {
+      this.copyLabel.set('Selecciona el correo para copiarlo');
+    }
   }
 }

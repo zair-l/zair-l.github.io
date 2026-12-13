@@ -12,7 +12,7 @@ Las imágenes de Montcafé y AuditLaw abren sus versiones públicas en una pesta
 
 ## Tecnologías del portafolio
 
-Angular, TypeScript, SCSS y Angular Material. Las imágenes de proyectos están en WebP. La sección de comercio electrónico usa un video local que se carga cuando entra en pantalla.
+Angular, TypeScript y SCSS. Las capturas usan WebP y la portada incluye una ilustración SVG animada que respeta la preferencia de movimiento reducido.
 
 ## Ejecutar localmente
 
@@ -36,5 +36,5 @@ El sitio se publica en [GitHub Pages](https://zair-l.github.io/) desde la rama `
 ## Contacto
 
 - [GitHub](https://github.com/zair-l)
-- [LinkedIn](https://www.linkedin.com/in/zair-trivi%C3%B1os-484023338/)
+- [LinkedIn](https://www.linkedin.com/in/zair-trivi%C3%B1o-484023338/)
 - Correo: [trivinoszair@gmail.com](https://mail.google.com/mail/?view=cm&fs=1&to=trivinoszair%40gmail.com)
