@@ -5,7 +5,7 @@ Portafolio personal de Zair Leonardo Triviño Villanueva, desarrollador Full Sta
 ## Proyectos destacados
 
 - **Dasmitec:** comercio electrónico de tecnología y equipamiento, desarrollado individualmente. Pendiente de publicación.
-- **Montcafé:** comercio web de café peruano. [Visitar tienda](https://www.montcafe.com/).
+- **Montcafé:** comercio web de café peruano. [Visitar tienda](https://cafe.montcafe.com/).
 - **AuditLaw:** proyecto de tesis publicado en [auditlaw.site](https://auditlaw.site/), desarrollado en equipo para ayudar a freelancers a analizar contratos. Participación en frontend y backend con Next.js, NestJS, PostgreSQL y pgvector.
 
 Las imágenes de Montcafé y AuditLaw abren sus versiones públicas en una pestaña nueva. Dasmitec aún no tiene un enlace público.
