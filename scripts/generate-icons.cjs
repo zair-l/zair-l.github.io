@@ -32,6 +32,10 @@ const names = [
   'Hostinger',
   'N8n',
   'Mongodb',
+  'Prisma',
+  'Kotlin',
+  'Jetpackcompose',
+  'Firebase',
 ];
 fs.mkdirSync('public/icons', { recursive: true });
 for (const name of names) {

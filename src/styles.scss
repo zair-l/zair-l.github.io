@@ -182,8 +182,7 @@ nav a:hover,
   color: $green;
   transition: transform 0.25s;
 }
-.text-link:hover span,
-.linked:hover .text-link span {
+.text-link:hover span {
   transform: translate(2px, -2px);
 }
 
@@ -241,101 +240,79 @@ h1 b {
 .heading .label {
   flex: none;
 }
-.projects {
+.experience {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px 32px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: start;
 }
-article {
-  position: relative;
-}
-.preview {
-  display: grid;
-  place-items: center;
-  padding: 8% 9%;
+.company {
+  background: $ink;
   border-radius: 18px;
-  overflow: hidden;
-  aspect-ratio: 1.55;
+  padding: clamp(26px, 3vw, 44px);
+  color: $paper;
 }
-.browser {
-  width: 100%;
-  border: 1px solid #17282014;
-  background: white;
-  border-radius: 9px;
-  overflow: hidden;
-  box-shadow:
-    0 18px 34px #142c2426,
-    0 3px 7px #142c2412;
-  transform: perspective(1200px) rotateX(4deg) rotateZ(-2deg);
-  transition: transform 0.45s cubic-bezier(0.2, 0.65, 0.35, 1);
+.company .label,
+.order-flow {
+  color: $lime;
 }
-.browser div {
-  display: flex;
-  gap: 4px;
-  padding: 1.6% 2.5%;
-  background: #fafafa;
+.company h3 {
+  margin: 28px 0 6px;
+  font-size: clamp(2rem, 3vw, 2.7rem);
 }
-.browser i {
-  display: block;
-  width: 1.3%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #d8967b;
+.company p {
+  color: #d7e2db;
 }
-.browser i:nth-child(2) {
-  background: #e3c675;
+.company .role {
+  color: $paper;
+  margin-bottom: 22px;
+  font-size: 1.06rem;
+  font-weight: 500;
 }
-.browser i:last-child {
-  background: #9fbe89;
-}
-.browser img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.auditlaw {
-  background: radial-gradient(ellipse at 80% 100%, #d1c9f5, transparent 75%), #e3edfc;
-}
-.montcafe {
-  background: linear-gradient(125deg, #e7dcc7, #f5ecdb);
-}
-.dasmitec {
-  background: linear-gradient(125deg, #e3edf1, #ccdae5);
-}
-.dasmitec .browser {
-  transform: perspective(1200px) rotateX(4deg) rotateZ(2deg);
-}
-.linked:is(:hover, :focus-within) .browser {
-  transform: scale(1.05);
-}
-.details {
-  padding: 26px 4px 0;
-}
-.details h3 {
-  margin: 10px 0 15px;
-}
-.details p + p {
+.company p + p:not(.role) {
   margin-top: 12px;
 }
-.details .text-link,
-.pending {
-  margin-top: 14px;
+.order-flow {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  margin: 36px auto 0;
 }
-.details .text-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
+.rail {
+  opacity: 0.3;
 }
-.details .text-link:focus-visible::after {
-  outline: 2px solid $green;
-  outline-offset: 6px;
+.signal {
+  stroke-width: 3;
+  stroke-dasharray: 4 70;
 }
-.pending {
-  display: inline-block;
-  padding: 10px 0;
-  color: $soft;
-  font-size: 0.9rem;
+.work > div + div {
+  border-top: 1px solid $line;
+  padding-top: 20px;
+  margin-top: 20px;
+}
+.work h4,
+.education h3 {
+  font-size: clamp(1.19rem, 1.55vw, 1.4rem);
+  margin-bottom: 8px;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.education {
+  padding-block: 22px;
+  border-block: 1px solid $line;
+}
+.academic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 5vw, 80px);
+  margin-top: 32px;
+}
+.academic h3 {
+  margin: 12px 0;
+  font-size: clamp(1.6rem, 2.1vw, 2rem);
+}
+.academic p + p {
+  margin-top: 12px;
 }
 .tags {
   list-style: none;
@@ -343,71 +320,23 @@ article {
   gap: 7px;
   flex-wrap: wrap;
 }
-.details .tags {
-  margin-top: 20px;
-}
 .tags li {
   border-radius: 6px;
   border: 1px solid $line;
-  padding: 4px 10px;
-  font-size: 0.8rem;
   font-weight: 500;
   gap: 8px;
 }
-.featured {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: clamp(25px, 4vw, 64px);
-}
-.featured .preview {
-  aspect-ratio: 1.39;
-  padding: 8%;
-}
-.featured .details {
-  padding: 0;
-}
-.featured h3 {
-  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
-}
-.entry,
 .skills,
 .contact {
   display: grid;
   grid-template-columns: 32% 1fr;
   gap: 24px;
 }
-.entry,
-.skills {
-  border-top: 1px solid $line;
-  padding: 30px 0;
-}
-.entry:last-child,
 .skills:last-child {
   padding-bottom: 0;
 }
-.entry h3 {
-  margin-top: 12px;
-  font-size: 1.6rem;
-}
-.entry h4 {
-  font-size: 1.45rem;
-  margin-bottom: 13px;
-  letter-spacing: -0.035em;
-}
-.entry ul {
-  padding-left: 20px;
-  margin-top: 15px;
-}
-.entry li {
-  margin-top: 8px;
-  padding-left: 5px;
-}
-.entry li::marker {
-  color: $green;
-}
 .skills {
+  border-top: 1px solid $line;
   padding-block: 21px;
 }
 .skills h3 {
@@ -479,9 +408,17 @@ footer .text-link span,
   .stack {
     animation-delay: 0.12s;
   }
+  @keyframes send {
+    to {
+      stroke-dashoffset: -74;
+    }
+  }
+  .signal {
+    animation: send 3s linear infinite;
+  }
   @supports (animation-timeline: view()) {
-    .projects article,
-    .entry,
+    .academic article,
+    .work > div,
     .skills {
       animation: enter linear backwards;
       animation-timeline: view();
@@ -505,14 +442,6 @@ footer .text-link span,
   .hero {
     grid-template-columns: 1.15fr 1fr;
   }
-  .featured {
-    grid-template-columns: 1fr 1fr;
-  }
-  .featured .preview {
-    aspect-ratio: auto;
-    padding-block: 15%;
-  }
-  .entry,
   .skills {
     grid-template-columns: 27% 1fr;
   }
@@ -549,7 +478,8 @@ footer .text-link span,
     padding-bottom: 12px;
   }
   .hero,
-  .featured {
+  .experience,
+  .academic {
     grid-template-columns: 1fr;
   }
   .hero {
@@ -568,12 +498,9 @@ footer .text-link span,
     margin-top: 22px;
     gap: 20px;
   }
-  .projects {
-    gap: 36px 20px;
-  }
-  .featured .preview {
-    padding: 8%;
-    aspect-ratio: 1.45;
+  .order-flow {
+    max-width: 250px;
+    margin-top: 24px;
   }
   .section {
     padding-block: 36px 56px;
@@ -584,21 +511,10 @@ footer .text-link span,
   .heading h2 {
     font-size: clamp(2rem, 7vw, 2.8rem);
   }
-  .entry,
   .skills,
   .contact {
     grid-template-columns: 1fr;
     gap: 14px;
-  }
-  .entry > div:first-child {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .entry h3 {
-    margin: 0;
-    font-size: 1.25rem;
   }
   .skills h3 {
     padding: 0;
@@ -613,9 +529,6 @@ footer .text-link span,
   }
 }
 @media (max-width: 620px) {
-  .projects {
-    grid-template-columns: 1fr;
-  }
   .heading .label {
     display: none;
   }
@@ -634,9 +547,6 @@ footer .text-link span,
   .text-link {
     gap: 3px;
   }
-  .details {
-    padding: 20px 0 0;
-  }
   .skills li {
     padding: 7px 9px;
     font-size: 0.835rem;
@@ -648,16 +558,13 @@ footer .text-link span,
     font-size: 0.68rem;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 389px) {
   .actions .button {
     width: 100%;
   }
   .actions {
     justify-content: center;
     column-gap: 30px;
-  }
-  .entry h4 {
-    font-size: 1.23rem;
   }
   .credits {
     gap: 8px 13px;

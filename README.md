@@ -1,18 +1,16 @@
 # Portafolio de Zair Triviño
 
-Portafolio personal de Zair Leonardo Triviño Villanueva, desarrollador Full Stack en Lima, Perú. Presenta proyectos reales, experiencia profesional, tecnologías y formas de contacto.
+Portafolio personal de Zair Leonardo Triviño Villanueva, desarrollador Full Stack en Lima, Perú. Presenta mi trabajo en TECRETAIL, mi formación técnica en TECSUP y mis canales de contacto.
 
-## Proyectos destacados
+## Contenido
 
-- **Dasmitec:** comercio electrónico de tecnología y equipamiento, desarrollado individualmente. Pendiente de publicación.
-- **Montcafé:** comercio web de café peruano. [Visitar tienda](https://cafe.montcafe.com/).
-- **AuditLaw:** proyecto de tesis publicado en [auditlaw.site](https://auditlaw.site/), desarrollado en equipo para ayudar a freelancers a analizar contratos. Participación en frontend y backend con Next.js, NestJS, PostgreSQL y pgvector.
-
-Las imágenes de Montcafé y AuditLaw abren sus versiones públicas en una pestaña nueva. Dasmitec aún no tiene un enlace público.
+- Experiencia en comercio electrónico, integraciones con Shopify y APIs REST, pagos, suscripciones, notificaciones por sucursal y analítica.
+- Formación académica en desarrollo web y móvil, con AuditLaw AI y EventPlanned.
+- Tecnologías y enlaces de contacto.
 
 ## Tecnologías del portafolio
 
-Angular, TypeScript y SCSS. Las capturas usan WebP y la portada incluye una ilustración SVG animada que respeta la preferencia de movimiento reducido.
+Angular, TypeScript y SCSS. La portada incluye una ilustración SVG animada que respeta la preferencia de movimiento reducido. La compilación excluye la carpeta de capturas y videos.
 
 ## Ejecutar localmente
 

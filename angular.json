@@ -28,7 +28,7 @@
               {
                 "glob": "**/*",
                 "input": "public",
-                "ignore": ["media/comercio-personalizado.*"]
+                "ignore": ["media/**"]
               }
             ],
             "styles": [
